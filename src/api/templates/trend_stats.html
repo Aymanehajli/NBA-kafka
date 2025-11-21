@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Trend Analysis — {{ term }} (Team {{ team_id }})</title>
+<link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+<style>
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: center; }
+th { background-color: #f4f4f4; font-weight: bold; }
+tr:nth-child(even) { background-color: #fafafa; }
+</style>
+</head>
+<body>
+<h2>Trend Analysis — {{ term }} (Team {{ team_id }})</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Period</th>
+            <th>Games</th>
+            <th>Avg Points</th>
+            <th>Trend ({{ term }})</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in series %}
+        <tr>
+            <td>{{ row.period }}</td>
+            <td>{{ row.games }}</td>
+            <td>{{ row.avg_pts }}</td>
+            <td>{{ row.trend_value }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>
